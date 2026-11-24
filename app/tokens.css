@@ -2,8 +2,8 @@
    System Style — the Lukeatron token layer.
 
    THE GROUND CONTRACT (the one rule to read before anything else)
-     :root is LIGHT, and this app has no dark override (app-decisions.md,
-     Rule exceptions). Never a `:root.light` override class — that inverts the
+     :root is LIGHT, and this app has no dark override (ADR 0037 in
+     docs/adr/). Never a `:root.light` override class — that inverts the
      base and makes paper the exception, which breaks print.
 
      Why light is the base: paper is always light. A light :root makes the print

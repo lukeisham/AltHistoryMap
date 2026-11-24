@@ -15,7 +15,8 @@ A zoomable Mercator world map for building alternative histories, with a flag de
 
 ```
 AltHistoryMap/
-├── GUIDE.md · README.md · app-decisions.md · issues.md · modules.json
+├── GUIDE.md · README.md · issues.md · modules.json
+├── docs/adr/               decisions, permissions and rule exceptions (ADRs); index.md first
 ├── guides/                 one guide per module; modules.json lists them
 ├── plans/                  plan documents for changes to the app
 ├── Start AltHistoryMap.command

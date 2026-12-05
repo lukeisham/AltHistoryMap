@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createModel, LAND, RIVER, LAKE, COAST } from "../app/model.js";
-import { createRenderer, pixelColour, clampViewport, fadeFactor, pngFileName } from "../app/render.js";
+import { createRenderer, pixelColour, fadeFactor, pngFileName } from "../app/render.js";
 import { makeSource, parseColour, packColour, readTheme, mixColour, shownColourIndex, riverScale, riverMask, createRiverOverview } from "../app/layerimage.js";
-import { fitScale, homeViewport, zoomViewport, resizeViewport, readoutText, brushOutline } from "../app/viewport.js";
+import { clampViewport, fitScale, homeViewport, zoomViewport, resizeViewport, readoutText, brushOutline } from "../app/viewport.js";
 import { drawCountryNames, findRegions } from "../app/countrylabels.js";
 import { markerVisible, cityAlpha, symbolAlpha, hitMarker, hitTag, drawMarkers, cityDotColour, createGlyphLibrary } from "../app/markers.js";
 
@@ -291,8 +291,6 @@ test("zoom bands: fully out shows no city, a little in shows capitals, further i
   assert.equal(hitMarker([placed], ["political"], out, 10, 10), null);
 });
 
-// ---- createRenderer against hand-built fakes ----
-
 function fakeContext(log) {
   const state = {
     createImageData: (w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }),
@@ -515,8 +513,6 @@ test("each look draws only the markers of its layers, with names fading in on zo
     fakes.restore();
   }
 });
-
-// ---- shapes, name tags, rivers ----
 
 function recordingContext() {
   const log = [];
@@ -904,8 +900,6 @@ test("a country that answers to another shows its colour lightened on Political 
   m.setCountry(2, { relation: "", overlord: 0 });
   assert.equal(pixelColour("political", sourceOf(m), idx(1, 1), 1, 1), own, "None restores the colour");
 });
-
-// ---- opening a full-size map spreads its cost over frames ----
 
 const FULL = 4096;
 const FRAME_LIMIT_MS = 60;

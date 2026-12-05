@@ -1,7 +1,7 @@
 """Checks the app guide, every module guide and modules.json against the code in both directions, and that the README stays short and human.
 
 Each guide: Purpose within its cap and in its parts, Contents, Navigation and the right third heading.
-modules.json: every path exists, every code file is in one module, every import crosses a declared
+modules.json: every path exists, every code file is in one module, every import and re-export crosses a declared
 interface of a declared dependency, and the dependencies have no cycle. The third sections together:
 every path they name exists; every boundary value the code holds (port, launcher entry, file magic,
 storage keys, drag type, plane order, projection numbers, the live address) appears in them; and the
@@ -33,7 +33,7 @@ MODULE_SECTION_HEADING = "## Cross-module behaviour"
 CODE_SUFFIXES = {".py", ".js", ".css", ".html", ".svg", ".command", ".sh"}
 PURPOSE_MAX_WORDS = 150
 PURPOSE_PARTS = ("**Input:**", "**Output:**", "**Essential functions:**")
-JS_IMPORT = re.compile(r'import\s*\{([^}]*)\}\s*from\s*"([^"]+)"', re.S)
+JS_NAMES_FROM = re.compile(r'(?:import|export)\s*\{([^}]*)\}\s*from\s*"([^"]+)"', re.S)
 README_MAX_LINES = 30
 LIVE_URL = "https://lukeisham.github.io/AltHistoryMap/"
 CLOUDFLARE_URL = "https://althistorymap.pages.dev/app/"
@@ -191,10 +191,10 @@ def js_files() -> list[str]:
 
 
 def cross_module_uses(file: str) -> list[tuple[str, str]]:
-    """(provider module, name) for each name `file` imports from another module's file."""
+    """(provider module, name) for each name `file` imports or re-exports from another module's file."""
     path = ROOT / file
     found = []
-    for names, specifier in JS_IMPORT.findall(path.read_text(encoding="utf-8")):
+    for names, specifier in JS_NAMES_FROM.findall(path.read_text(encoding="utf-8")):
         target = (path.parent / specifier).resolve().relative_to(ROOT).as_posix()
         for name in (part.strip().split(" as ")[0] for part in names.split(",") if part.strip()):
             found.append((FILE_OWNER[target], name))
@@ -962,7 +962,7 @@ class GuideBoundaryTest(unittest.TestCase):
 
 
 class PerformanceRowsTest(unittest.TestCase):
-    """The purpose line and the two frame rows of the cross-boundary table against the code."""
+    """The purpose line and the two frame rows of the render guide against the code."""
 
     def setUp(self) -> None:
         self.frame = row_starting("`render.js` | the browser's frame")

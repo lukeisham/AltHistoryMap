@@ -20,7 +20,7 @@ import {
 } from "./viewport.js";
 
 export { pixelColour } from "./layerimage.js";
-export { clampViewport, fadeFactor } from "./viewport.js";
+export { fadeFactor } from "./viewport.js";
 
 const WHEEL_SENSITIVITY = 0.0022;
 // Trackpad pinch arrives as ctrl+wheel with deltas about five times smaller than a mouse wheel.
@@ -348,8 +348,6 @@ export function createRenderer({ canvas, model, glyphs }) {
     if (stage.w === 0) return;
     setView(panViewport(vp, dx, dy, stage, n));
   }
-
-  // ---- input: wheel, pinch, keys ----
 
   function localPoint(event) {
     const box = canvas.getBoundingClientRect();

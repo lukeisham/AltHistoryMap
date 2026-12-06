@@ -16,7 +16,10 @@ test("the button is labelled for a screen reader and by its tooltip", () => {
   const { button } = build(() => undefined);
   assert.equal(button.getAttribute("aria-label"), "Pick a colour from the screen");
   assert.equal(button.getAttribute("title"), "Pick a colour from the screen");
-  assert.match(button.innerHTML, /<svg[^>]*aria-hidden="true"/);
+  const [icon] = button.children;
+  assert.equal(icon.tagName, "svg");
+  assert.equal(icon.attrs["aria-hidden"], "true");
+  assert.equal(icon.children.length, 3);
 });
 
 test("with an EyeDropper the click hands the sampled colour on; cancelling hands on nothing and warns of nothing", async () => {

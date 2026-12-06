@@ -45,6 +45,7 @@ export function fakeDocument() {
     activeElement: null,
     defaultView: { devicePixelRatio: 1, innerWidth: 1000, innerHeight: 800, getComputedStyle: () => ({ getPropertyValue: () => "" }) },
     createElement: (tag) => new FakeElement(tag, doc),
+    createElementNS: (namespace, tag) => new FakeElement(tag, doc),
   };
   doc.documentElement = new FakeElement("html", doc);
   return doc;

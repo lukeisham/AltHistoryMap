@@ -18,7 +18,6 @@ AltHistoryMap/
 ├── GUIDE.md · README.md · issues.md · modules.json
 ├── docs/adr/               decisions, permissions and rule exceptions (ADRs); index.md first
 ├── guides/                 one guide per module; modules.json lists them
-├── plans/                  plan documents for changes to the app
 ├── Start AltHistoryMap.command
 ├── serve.py                module server, with the launcher above
 ├── app/                    served as is; deployable on its own; flat, with each file in one module

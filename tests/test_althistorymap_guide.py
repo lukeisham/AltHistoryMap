@@ -293,7 +293,7 @@ class ModulesIndexTest(unittest.TestCase):
         self.assertEqual(on_disk, {module["guide"] for module in INDEX["modules"]})
 
     def test_every_code_file_is_in_exactly_one_module(self) -> None:
-        skipped = {"tests", "plans", "__pycache__", "_refactor", "guides", "source"}
+        skipped = {"tests", "__pycache__", "_refactor", "guides", "source"}
         code = {
             path.relative_to(ROOT).as_posix()
             for path in ROOT.rglob("*")
@@ -842,7 +842,7 @@ class GuideBoundaryTest(unittest.TestCase):
         names = [name.strip() for entry in top for name in entry.split(" · ")]
         missing = [name for name in names if not (ROOT / name.rstrip("/")).exists()]
         self.assertEqual(missing, [])
-        for folder in ("app", "build", "tests", "plans"):
+        for folder in ("app", "build", "tests"):
             self.assertIn(f"{folder}/", names)
         data = APP / "data"
         for name in ("basemap.bin", "LUCIDE-LICENSE.txt", "scenarios"):

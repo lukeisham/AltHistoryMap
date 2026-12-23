@@ -127,7 +127,7 @@
     {"type": "symbol", "name": "Ostia", "lon": 12.28, "lat": 41.75, "colour": 1, "glyph": "anchor", "layer": "political"},
     {"type": "symbol", "name": "Gades", "lon": -6.29, "lat": 36.53, "colour": 1, "glyph": "anchor", "layer": "political"},
     {"type": "symbol", "name": "Leptis Magna", "lon": 14.29, "lat": 32.64, "colour": 1, "glyph": "anchor", "layer": "political"},
-    {"type": "symbol", "name": "Seleucia Pieria", "lon": 35.93, "lat": 36.12, "colour": 1, "glyph": "anchor", "layer": "political"},
+    {"type": "symbol", "name": "Seleucia Pieria", "lon": 35.95, "lat": 36.12, "colour": 1, "glyph": "anchor", "layer": "political"},
     {"type": "symbol", "name": "Library of Alexandria", "lon": 29.9, "lat": 31.2, "colour": 9, "glyph": "scroll", "layer": "culture"},
     {"type": "symbol", "name": "Delphi", "lon": 22.5, "lat": 38.48, "colour": 4, "glyph": "temple", "layer": "culture"}
   ],

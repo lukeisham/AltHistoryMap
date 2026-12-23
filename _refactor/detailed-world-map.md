@@ -8,7 +8,7 @@ queue_week: ""
 ---
 # AltHistoryMap — detailed-world-map
 Purpose: a more detailed and accurate world, with rebuilt scenarios, while every older save opens on the world it was painted on.
-Resume here: built and tested, not committed. Scenarios are rebuilt; only Blank world and Rome were looked at, and no polygon was tightened. Commit (layout first) once no other session is working in this repository.
+Resume here: all scenarios checked on the new world; no paint on water and no coast gaps seen. One Roman marker was moved ashore (not yet committed). Polygons stay rough outlines; tighten only if Luke asks.
 
 ## Notes
 - A save holds paint and markers on a 4096 x 4096 grid and no base map, unless it was made in the Sandbox. A replaced `basemap.bin` would move the coast under old paint.

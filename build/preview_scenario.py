@@ -17,7 +17,7 @@ from raster import N, project
 
 APP = Path(__file__).resolve().parents[1] / "app"
 SCENARIOS = APP / "data" / "scenarios"
-BASEMAP = APP / "data" / "basemap.bin"
+BASEMAP = APP / "data" / "basemap2.bin"
 
 STEP = 4
 SIZE = N // STEP

@@ -21,7 +21,7 @@ AltHistoryMap/
 ├── Start AltHistoryMap.command
 ├── serve.py                module server, with the launcher above
 ├── app/                    served as is; deployable on its own; flat, with each file in one module
-│   ├── data/               basemap.bin · LUCIDE-LICENSE.txt · scenarios/ (index.json + one .ahmap per listed scenario)
+│   ├── data/               basemap.bin · basemap2.bin · LUCIDE-LICENSE.txt · scenarios/ (index.json + one .ahmap per listed scenario)
 │   ├── map state           model · countrydata · crestcells · flagcells · mapfile
 │   ├── drawing             render · viewport · layers
 │   ├── designers           crestmaker · flagdesigner · sandbox · pngexport · dialogs

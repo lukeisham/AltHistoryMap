@@ -566,7 +566,7 @@ class GuideBoundaryTest(unittest.TestCase):
         replace_row = row_starting("`replace`, `startOver`")
         for name in ("customBase", "startOver", "snapshot"):
             self.assertIn(name, replace_row)
-        self.assertIn("base.set(data.base)", app_source("model.js"))
+        self.assertIn("base.set(data.base ?? worlds.get(wanted))", app_source("model.js"))
         self.assertIn("rivers.reset()", app_source("render.js"))
         saving_row = row_starting("`actions.js` | `sandbox.js`")
         for name in ("saveBaseMap", "startOnBase", "model.startOver"):
@@ -961,6 +961,22 @@ class GuideBoundaryTest(unittest.TestCase):
         self.assertEqual([path.name for path in files if outward.search(path.read_text(encoding="utf-8"))], [])
 
 
+class ScreenLayoutRowsTest(unittest.TestCase):
+    def test_the_layout_rows_match_the_page_and_the_tool_panel(self) -> None:
+        page = (APP / "index.html").read_text(encoding="utf-8")
+        for name in ("file-menu", "layerbar", "tool-list", "tool-card"):
+            with self.subTest(control=name):
+                self.assertIn(f"`{name}`", section_of("controls"))
+                self.assertRegex(page, rf'class="{name}[" ]')
+        header = page[page.index('<header class="app-header"'):page.index("</header>")]
+        self.assertIn('class="layerbar"', header)
+        self.assertRegex(header, r'id="file-menu"[^>]*popover')
+        self.assertIn('popovertargetaction="hide"', header)
+        panel = app_source("toolpanel.js")
+        for section in ("brushSection.hidden", "symbolsSection.hidden", "flagsSection.hidden"):
+            self.assertIn(section, panel)
+
+
 class PerformanceRowsTest(unittest.TestCase):
     """The purpose line and the two frame rows of the render guide against the code."""
 
@@ -1030,7 +1046,9 @@ class PerformanceRowsTest(unittest.TestCase):
         main = app_source("main.js")
         for name in ("yieldToBrowser", "loadScenarioBlob", "loadBasemap", "decodeMap", "model.replace"):
             self.assertIn(name, row)
-        self.assertLess(main.index("loadScenarioBlob(START_SCENARIO)"), main.index("await loadBasemap()"))
+        self.assertLess(main.index("loadScenarioBlob(START_SCENARIO)"), main.index('loadBasemap("data/basemap2.bin")'))
+        self.assertIn('loadBasemap("data/basemap.bin")', main)
+        self.assertIn("basemap2.bin", row)
         self.assertEqual(main.count("await yieldToBrowser();"), 3)
         self.assertIn("four bytes at a time", row)
         self.assertIn("new Uint32Array(base.buffer, base.byteOffset, wholeWords)", app_source("model.js"))

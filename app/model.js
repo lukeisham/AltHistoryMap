@@ -120,22 +120,26 @@ export function discOffsets(d) {
  * @param {Uint8Array} base Plane with LAND, RIVER, LAKE and COAST bits; length n*n. Only `replace` changes it, in place,
  *   so every module that holds it sees a map's own base map.
  * @param {number} [n] Grid side; only tests use a size other than N.
+ * @param {Uint8Array | null} [olderBase] The first world's plane. When given, `base` is the second, sharper world,
+ *   and a map that names no world opens over this one, the world it was painted on.
  * @returns {object} The model.
  */
-export function createModel(base, n = N) {
+export function createModel(base, n = N, olderBase = null) {
   const listeners = new Set();
   const undoStack = [];
   const redoStack = [];
   let entryTotal = 0;
   let nextId = 1;
   let stroke = null;
-  // The standard base map, copied the first time a map brings its own, so the next map without one can put it back.
-  let standardBase = null;
+  const newestWorld = olderBase ? 2 : 1;
+  // Each standard world by number. The one in `base` is copied before it is written over, so it can be put back.
+  const worlds = new Map(olderBase ? [[1, olderBase]] : []);
 
   const model = {
     n,
     base,
     customBase: false,
+    world: newestWorld,
     name: "Untitled map",
     origin: null,
     planes: emptyPlanes(n),
@@ -786,13 +790,13 @@ export function createModel(base, n = N) {
     replace(data) {
       if (data.base && data.base.length !== base.length) throw new RangeError("the map's base plane has the wrong size");
       stroke = null;
-      if (data.base) {
-        standardBase ??= base.slice();
-        base.set(data.base);
-        model.customBase = true;
-      } else if (model.customBase) {
-        base.set(standardBase);
-        model.customBase = false;
+      const wanted = olderBase ? (data.world ?? 1) : newestWorld;
+      const swaps = data.base || model.customBase || model.world !== wanted;
+      if (swaps && !model.customBase && !worlds.has(model.world)) worlds.set(model.world, base.slice());
+      if (swaps) {
+        base.set(data.base ?? worlds.get(wanted));
+        model.customBase = Boolean(data.base);
+        if (!data.base) model.world = wanted;
       }
       model.name = data.name;
       model.origin = data.origin;
@@ -821,10 +825,10 @@ export function createModel(base, n = N) {
       model.replace({ name, origin: null, palette: [...DEFAULT_PALETTE], markers: [], designs: [], crests: [], countries: [], planes: emptyPlanes(n), base: newBase });
     },
 
-    /** @returns {object} References to the live map content, for the map file writer; `base` only when the map has its own. */
+    /** @returns {object} References to the live map content, for the map file writer; `base` only when the map has its own, else its `world`. */
     snapshot() {
       const { name, origin, palette, markers, designs, crests, countries, planes } = model;
-      return { name, origin, palette, markers, designs, crests, countries, planes, ...(model.customBase ? { base } : {}) };
+      return { name, origin, palette, markers, designs, crests, countries, planes, ...(model.customBase ? { base } : { world: model.world }) };
     },
   });
 

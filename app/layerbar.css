@@ -1,32 +1,32 @@
 .layerbar {
-  grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--s-3);
-  padding: var(--s-1) var(--s-3);
-  border-bottom: 1px solid var(--line-faint);
-  background: var(--bg);
+  gap: var(--s-2);
 }
 
-.layer-group {
+.layer-group,
+.history-group {
   display: flex;
   flex: none;
-  gap: var(--s-3);
+  gap: var(--s-1);
+  padding: var(--s-1);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  color: var(--ink);
+}
+
+.history-group .btn {
+  border-color: transparent;
 }
 
 .layer-chip {
   display: flex;
   align-items: center;
-  gap: var(--s-1);
-  border-bottom: 2px solid transparent;
   color: var(--ink-3);
 
   &[data-on="true"] {
     color: var(--ink);
-  }
-
-  &[data-edit="true"] {
-    border-bottom-color: var(--acc);
   }
 }
 
@@ -76,19 +76,17 @@
   display: flex;
   align-items: center;
   gap: var(--s-2);
-  padding: var(--s-1) var(--s-2);
+  padding: var(--s-2) var(--s-2);
   border: 0;
+  border-radius: var(--radius-sm);
   background: none;
   color: inherit;
+  font-weight: 700;
   cursor: pointer;
-  transition: transform var(--m-fast) var(--ease-out);
+  transition: transform var(--m-base) var(--ease-bounce);
 
   &:hover {
-    color: var(--ink);
-  }
-
-  &:active {
-    transform: translateY(1px);
+    transform: translateY(-2px);
   }
 
   &:focus-visible {
@@ -96,14 +94,16 @@
     box-shadow: var(--focus-ring);
   }
 
+  /* The layer being edited is filled, so it does not rely on colour of text alone. */
   .layer-chip[data-edit="true"] & {
-    font-weight: 600;
+    background: var(--chrome);
+    color: var(--chrome-ink);
   }
 }
 
 /* Each key shows its layer's look in the neutral ink, so it reads the same under any palette. */
 .layer-key {
-  width: var(--s-4);
+  width: var(--s-3);
   height: var(--s-3);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
@@ -121,30 +121,18 @@
 
 .layer-key--province {
   background-color: var(--ink-2);
-  border-color: #000;
+  border-color: var(--print-ink);
 }
 
 .layer-key--culture {
   background-color: color-mix(in srgb, var(--ink-2) 30%, var(--bg));
 }
 
-.history-group {
-  display: flex;
-  flex: none;
-  gap: var(--s-2);
-}
-
 /* Same width as the narrow query in main.js, where View is the only mode: the keys go and the
    gaps tighten so all three layers fit a phone, and the buttons grow for a finger. */
 @media (max-width: 719px) {
-  .layerbar {
-    flex-wrap: wrap;
-    gap: var(--s-1) var(--s-2);
-    padding-inline: var(--s-2);
-  }
-
   .layer-group {
-    gap: var(--s-1);
+    gap: 0;
   }
 
   .layer-key {
@@ -152,11 +140,7 @@
   }
 
   .layer-eye {
-    padding: var(--s-2);
-  }
-
-  .layer-button {
-    padding-block: var(--s-2);
+    padding: var(--s-2) var(--s-1);
   }
 }
 
@@ -166,6 +150,11 @@
 
   &[aria-pressed="true"] {
     border-color: var(--acc);
-    background: var(--acc-wash);
+    background: var(--acc);
+    color: var(--acc-ink);
+  }
+
+  &[aria-pressed="true"]:hover:not(:disabled) {
+    background: var(--acc);
   }
 }

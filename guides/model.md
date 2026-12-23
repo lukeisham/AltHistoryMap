@@ -46,7 +46,7 @@ app/
 | `MAX_NAME` | mapfile, sandbox, saving |
 | `MAX_PALETTE` | mapfile, palette |
 | `MAX_TAG_OFFSET` | mapfile |
-| `N` | loading, mapfile, sandbox, saving |
+| `N` | loading, main, mapfile, sandbox, saving |
 | `PLANE_NAMES` | mapfile, saving |
 | `RIVER` | render, sandbox |
 | `WATER` | editor |

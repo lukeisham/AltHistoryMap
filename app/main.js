@@ -2,7 +2,7 @@
 // runs the start-up checks (starting map, crash recovery, leaving with unsaved work).
 
 import { loadBasemap, loadScenarioBlob } from "./api.js";
-import { createModel } from "./model.js";
+import { createModel, N } from "./model.js";
 import { decodeMap } from "./mapfile.js";
 import { loadPrefs, savePrefs, readRecovery, clearRecovery, startRecovery } from "./recovery.js";
 import { GLYPHS } from "./glyphs.js";
@@ -89,15 +89,17 @@ async function main() {
   // startingMap reports a failed fetch; this only stops the browser flagging it as unhandled when the base map fails first and start-up ends.
   startingBlob.catch(() => {});
   let base;
+  let olderBase;
   try {
-    base = await loadBasemap();
+    // New maps use the sharper world; the first one is kept for maps painted on it.
+    [base, olderBase] = await Promise.all([loadBasemap("data/basemap2.bin"), loadBasemap("data/basemap.bin")]);
   } catch (error) {
     console.error("main: the base map did not load", error);
     say(error.message);
     return;
   }
   await yieldToBrowser();
-  const model = createModel(base);
+  const model = createModel(base, N, olderBase);
   await startingMap(model, glyphIds, startingBlob);
   await yieldToBrowser();
   messages.clear();
@@ -202,11 +204,18 @@ async function main() {
   const sandbox = createSandbox({ dialog: part("sandbox"), saveBase: actions.saveBaseMap, useBase });
   const header = bindHeader({ root: document.querySelector(".app-header"), state, model, actions, openSandbox: () => sandbox.open() });
   bindFileDrop({ target: document, onFile: (file) => actions.openFile(file) });
-  bindLayerBar({ root: document.querySelector(".layerbar"), state, model, editor, say });
+  bindLayerBar({ root: document.body, state, model, editor, say });
   bindToolPanel({
     toolsEl: part("tools"),
     brushInput: part("brush"),
     brushValue: part("brush-value"),
+    card: part("tool-card"),
+    cardTitle: part("card-title"),
+    cardHint: part("card-hint"),
+    cardClose: part("card-close"),
+    cardOpen: part("card-open"),
+    brushSection: part("brush-section"),
+    symbolsSection: part("symbols-section"),
     flagsSection: part("flags-section"),
     nameTagRow: part("name-tag-row"),
     nameTagInput: part("name-tag"),

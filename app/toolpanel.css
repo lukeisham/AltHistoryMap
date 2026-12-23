@@ -1,14 +1,15 @@
+/* The rail takes a grid column; the settings card floats over the map beside it. */
 .tool-panel {
   grid-column: 1;
-  grid-row: 3;
+  grid-row: 2;
+  position: relative;
+  z-index: 2;
   display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  width: var(--panel-w);
+  width: var(--rail-w);
+  min-height: 0;
   padding: var(--s-2);
-  border-right: 1px solid var(--line);
   background: var(--bg-raised);
-  overflow-y: auto;
+  border-right: 2px solid var(--chrome);
   animation: panel-in var(--m-base) var(--ease-out);
 }
 
@@ -17,6 +18,57 @@
     opacity: 0;
     transform: translateX(calc(-1 * var(--s-2)));
   }
+}
+
+.tool-card,
+.card-open {
+  position: absolute;
+  top: var(--s-2);
+  left: calc(100% + var(--s-2));
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  width: var(--card-w);
+  max-height: calc(100% - var(--s-3));
+  padding: var(--s-3);
+  border: 2px solid var(--chrome);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  box-shadow: var(--shade-card);
+  overflow-y: auto;
+  animation: card-in var(--m-base) var(--ease-bounce);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+.card-open[hidden] {
+  display: none;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.card-title {
+  margin: 0;
+  font-size: var(--t-h2);
+  font-weight: 800;
+  line-height: var(--lh-tight);
 }
 
 .panel-section {
@@ -30,14 +82,15 @@
 }
 
 .panel-heading {
+  margin: 0;
   color: var(--ink-3);
   font-size: var(--t-micro);
-  font-weight: 600;
+  font-weight: 800;
   text-transform: uppercase;
 }
 
 .panel-hint {
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: var(--t-micro);
 }
 
@@ -59,29 +112,39 @@
 
 .tool-list {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
+  align-items: center;
   gap: var(--s-1);
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .tool-button {
+  position: relative;
   display: flex;
+  flex: none;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s-2);
-  padding: var(--s-1) var(--s-2);
-  border: 1px solid transparent;
+  justify-content: center;
+  gap: var(--s-1);
+  width: 100%;
+  padding: var(--s-2) 0 var(--s-1);
+  border: 0;
   border-radius: var(--radius-sm);
   background: none;
-  text-align: left;
+  font-size: var(--t-micro);
+  font-weight: 800;
   cursor: pointer;
-  transition: transform var(--m-fast) var(--ease-out);
+  transition: transform var(--m-base) var(--ease-bounce);
 
   &:hover {
-    background: var(--bg-sunk);
+    background: var(--soft);
+    transform: translateY(-2px);
   }
 
   &:active {
-    transform: translateY(1px);
+    transform: scale(0.95);
   }
 
   &:focus-visible {
@@ -90,17 +153,29 @@
   }
 
   &[aria-pressed="true"] {
-    border-color: var(--acc);
-    background: var(--acc-wash);
+    background: var(--chrome);
+    color: var(--chrome-ink);
   }
 }
 
+.tool-icon {
+  width: var(--glyph-lg);
+  height: var(--glyph-lg);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .tool-key {
-  color: var(--ink-3);
+  position: absolute;
+  top: var(--s-1);
+  right: var(--s-1);
+  opacity: 0.6;
   font-family: var(--font-mono);
   font-size: var(--t-micro);
 }
-
 .brush-row {
   display: flex;
   align-items: center;
@@ -110,7 +185,7 @@
 .brush-input {
   flex: 1 1 auto;
   min-width: 0;
-  accent-color: var(--acc);
+  accent-color: var(--coral);
 
   &:focus-visible {
     outline: none;

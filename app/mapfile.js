@@ -42,7 +42,8 @@ const DAMAGED = "This file is damaged or cut short";
 /**
  * Turns a map into a gzip-compressed .ahmap Blob.
  * @param {{name: string, origin: string | null, palette: string[], markers: object[], designs: Uint8Array[], crests?: object[], countries?: object[], planes: object, base?: Uint8Array}} data
- *   The shape of model.snapshot(). `base` is written as a sixth plane when the map has its own base map.
+ *   The shape of model.snapshot(). `base` is written as a sixth plane when the map has its own base map;
+ *   otherwise a `world` above 1 is named in the header.
  * @returns {Promise<Blob>}
  */
 export async function encodeMap(data) {
@@ -92,6 +93,7 @@ function buildHeader(data) {
     savedWith: SAVED_WITH,
   };
   if (data.base) header.customBase = true;
+  else if (data.world > 1) header.world = data.world;
   try {
     checkHeader(header, null);
   } catch (error) {
@@ -258,7 +260,9 @@ function checkHeader(h, glyphs) {
   const markers = h.markers.map((m) => checkMarker(m, palette.length, designs.length, glyphs, seen));
 
   if (h.customBase !== undefined && h.customBase !== true) throw new MapFileError("The base map flag in this file is not valid");
-  return { name, origin, palette: [...palette], markers, designs, crests, countries, customBase: h.customBase === true };
+  // Files saved before the second world existed name none; they were painted on the first.
+  if (h.world !== undefined && h.world !== 2) throw new MapFileError("This file was made by a different version of AltHistoryMap");
+  return { name, origin, palette: [...palette], markers, designs, crests, countries, customBase: h.customBase === true, world: h.world ?? 1 };
 }
 
 function checkMarker(m, paletteLength, designCount, glyphs, seen) {

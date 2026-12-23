@@ -6,8 +6,8 @@
 
 .swatch {
   position: relative;
-  width: var(--s-4);
-  height: var(--s-4);
+  width: var(--s-5);
+  height: var(--s-5);
   padding: 0;
   border: 2px solid var(--bg-raised);
   border-radius: 50%;

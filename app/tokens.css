@@ -163,5 +163,25 @@
   --political-fade: 0.35;
 
   --panel-w:   200px;
+  --rail-w:    92px;
+  --card-w:    272px;
+  --header-h:  68px;
+
+  /* The toy-box look: navy ink and chrome, one warm yellow and one coral, round corners. */
+  --ink:         #1F2147;
+  --acc:         #2B2D5B;
+  --acc-wash:    #E8E8F7;
+  --bg-raised:   #FFFDF8;
+  --bg-sunk:     #F1EEE2;
+  --chrome:      #2B2D5B;
+  --chrome-ink:  #FFFDF8;
+  --sun:         #FFD166;
+  --coral:       #FF7A59;
+  --soft:        #FFF0C9;
+  --radius:      20px;
+  --radius-sm:   12px;
+  --shade-card:  0 5px 0 rgba(43,45,91,.18);
+  --font-ui:     ui-rounded, "SF Pro Rounded", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ease-bounce: cubic-bezier(.34,1.56,.64,1);
   --stage-pad: 12px;
 }

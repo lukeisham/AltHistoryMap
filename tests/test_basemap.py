@@ -72,5 +72,15 @@ class BasemapTest(unittest.TestCase):
         self.assertTrue(self.bits(179.9, 66.5) & LAND, "Chukotka east of the seam")
 
 
+class SecondWorldTest(unittest.TestCase):
+    def test_the_sharper_world_sits_beside_the_first_with_more_river_pixels(self) -> None:
+        def river_pixels(name: str) -> int:
+            raw = (BASEMAP.parent / name).read_bytes()
+            self.assertEqual(raw[: len(MAGIC)], MAGIC)
+            return sum(1 for bits in zlib.decompress(raw[len(MAGIC) :]) if bits & RIVER)
+
+        self.assertGreater(river_pixels("basemap2.bin"), river_pixels("basemap.bin"))
+
+
 if __name__ == "__main__":
     unittest.main()

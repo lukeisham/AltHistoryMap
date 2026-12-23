@@ -1,4 +1,7 @@
-"""Builds app/data/basemap.bin from the Natural Earth GeoJSON in build/source/.
+"""Builds a base map in app/data/ from the Natural Earth GeoJSON in build/source/.
+
+World 1 (basemap.bin, 1:50m) is what every older save was painted on, so it is never rebuilt
+from other data. World 2 (basemap2.bin, 1:10m) is the sharper one. Usage: build_basemap.py [1|2]
 
 File layout: the 8 bytes AHBASE01, then zlib-compressed N*N bytes (the browser inflates it
 with DecompressionStream("deflate")). Per-pixel bits: LAND 1, RIVER 2, LAKE 4, COAST 8.
@@ -14,7 +17,8 @@ from raster import N, draw_line, fill_polygon, pixel_at
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "source"
-OUTPUT = HERE.parent / "app" / "data" / "basemap.bin"
+DATA = HERE.parent / "app" / "data"
+OUTPUT = DATA / "basemap.bin"
 MAGIC = b"AHBASE01"
 
 LAND = 1
@@ -25,11 +29,17 @@ COAST = 8
 RIVER_MAX_RANK = 5
 LAKE_MAX_RANK = 2
 
+# world: (source scale, land layers, deepest river rank, deepest lake rank, output)
+WORLDS = {
+    1: ("50m", ("land",), RIVER_MAX_RANK, LAKE_MAX_RANK, OUTPUT),
+    2: ("10m", ("land", "minor_islands"), 6, 5, DATA / "basemap2.bin"),
+}
+
 Rings = list[list[tuple[float, float]]]
 
 
-def _features(name: str) -> list[dict]:
-    path = SOURCE / f"ne_50m_{name}.geojson"
+def _features(name: str, scale: str) -> list[dict]:
+    path = SOURCE / f"ne_{scale}_{name}.geojson"
     try:
         return json.loads(path.read_text(encoding="utf-8"))["features"]
     except FileNotFoundError:
@@ -43,18 +53,19 @@ def _polygons(feature: dict) -> list[Rings]:
     return geometry["coordinates"]
 
 
-def _land_and_inland_water(grid: bytearray) -> None:
+def _land_and_inland_water(grid: bytearray, scale: str, layers: tuple[str, ...]) -> None:
     # Natural Earth cuts the Caspian out of the land polygons as a hole and leaves it out
     # of the lakes file, so every hole in the land is inland water.
-    for feature in _features("land"):
-        for rings in _polygons(feature):
-            fill_polygon(grid, rings, LAND, "or")
-            for hole in rings[1:]:
-                fill_polygon(grid, [hole], LAKE, "or")
+    for layer in layers:
+        for feature in _features(layer, scale):
+            for rings in _polygons(feature):
+                fill_polygon(grid, rings, LAND, "or")
+                for hole in rings[1:]:
+                    fill_polygon(grid, [hole], LAKE, "or")
 
 
-def _lakes(grid: bytearray, max_rank: int) -> None:
-    for feature in _features("lakes"):
+def _lakes(grid: bytearray, scale: str, max_rank: int) -> None:
+    for feature in _features("lakes", scale):
         if feature["properties"]["scalerank"] > max_rank:
             continue
         for rings in _polygons(feature):
@@ -62,8 +73,8 @@ def _lakes(grid: bytearray, max_rank: int) -> None:
             fill_polygon(grid, rings, LAND, "clear")
 
 
-def _rivers(grid: bytearray, max_rank: int) -> None:
-    for feature in _features("rivers_lake_centerlines"):
+def _rivers(grid: bytearray, scale: str, max_rank: int) -> None:
+    for feature in _features("rivers_lake_centerlines", scale):
         properties = feature["properties"]
         # A lake centreline is a label guide through open water, not a river.
         if properties["featurecla"] != "River" or properties["scalerank"] > max_rank:
@@ -102,11 +113,12 @@ def _coast(grid: bytearray) -> None:
         above, here, below = here, below, land_row(y + 2)
 
 
-def build_grid(river_max_rank: int = RIVER_MAX_RANK, lake_max_rank: int = LAKE_MAX_RANK) -> bytearray:
+def build_grid(world: int = 1) -> bytearray:
+    scale, layers, river_max_rank, lake_max_rank, _ = WORLDS[world]
     grid = bytearray(N * N)
-    _land_and_inland_water(grid)
-    _lakes(grid, lake_max_rank)
-    _rivers(grid, river_max_rank)
+    _land_and_inland_water(grid, scale, layers)
+    _lakes(grid, scale, lake_max_rank)
+    _rivers(grid, scale, river_max_rank)
     grid = _rivers_on_land_only(grid)
     _coast(grid)
     return grid
@@ -117,10 +129,14 @@ def write_basemap(grid: bytearray, path: Path = OUTPUT) -> None:
     path.write_bytes(MAGIC + zlib.compress(bytes(grid), 9))
 
 
-def main() -> None:
-    write_basemap(build_grid())
-    print(f"wrote {OUTPUT} ({OUTPUT.stat().st_size} bytes)")
+def main(argv: list[str]) -> None:
+    if argv not in ([], ["1"], ["2"]):
+        sys.exit("usage: build_basemap.py [1|2]")
+    world = int(argv[0]) if argv else 2
+    path = WORLDS[world][4]
+    write_basemap(build_grid(world), path)
+    print(f"wrote {path} ({path.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

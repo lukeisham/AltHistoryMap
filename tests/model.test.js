@@ -370,3 +370,16 @@ test("countries: a relationship is one undo step, None clears it, and a self-lin
   m.undo();
   assert.equal(m.countries[0].relation, "dominion");
 });
+
+test("a map opens over the world it was painted on, and the sharper world comes back after it", () => {
+  const older = new Uint8Array(64).fill(1);
+  const model = createModel(new Uint8Array(64).fill(3), 8, older);
+  const open = (extra) => model.replace({ ...model.snapshot(), world: undefined, base: undefined, ...extra });
+  assert.equal(model.snapshot().world, 2);
+  open({});
+  assert.deepEqual([model.world, model.base[0]], [1, 1]);
+  open({ base: new Uint8Array(64).fill(5) });
+  assert.equal(model.snapshot().world, undefined, "a map with its own base map names no world");
+  open({ world: 2 });
+  assert.deepEqual([model.world, model.base[0], model.customBase], [2, 3, false]);
+});

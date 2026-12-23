@@ -43,6 +43,19 @@ export const TOOL_HINTS = {
   symbol: "Click the map to place the chosen symbol",
 };
 
+/** One stroked path on a 24 x 24 box for each tool's button. */
+export const TOOL_ICONS = {
+  paint: "M18 3l3 3-9 9-3-3zM9 12c-3 0-4 2-4 4 0 2-1 3-2 4 4 1 9 0 9-5",
+  erase: "M7 21h13M4 15l9-10 7 7-8 9H8z",
+  fill: "M5 11l7-7 7 7-7 7zM5 11h14M20 16c1 2 2 3 0 4s-2-2 0-4",
+  border: "M4 19c4-2 3-7 7-8s4-5 9-6M4 5h2M9 5h1M18 19h2M13 19h2",
+  city: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 15a3 3 0 100-6 3 3 0 000 6z",
+  colony: "M12 4l9 16H3z",
+  flag: "M5 21V4M5 5h13l-3 4 3 4H5",
+  label: "M5 7V5h14v2M12 5v14M9 19h6",
+  symbol: "M12 3l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z",
+};
+
 /** Tools that colour pixels while the pointer drags. */
 export const STROKE_TOOLS = ["paint", "erase", "border"];
 /** Stroke tools whose width follows the brush size. */

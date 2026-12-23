@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 APP = HERE.parent / "app"
 SOURCES = HERE / "scenarios"
 OUTPUT = APP / "data" / "scenarios"
-BASEMAP = APP / "data" / "basemap.bin"
+BASEMAP = APP / "data" / "basemap2.bin"
 GLYPHS_JS = APP / "glyphs.js"
 
 MAGIC = b"AHMAP001"
@@ -335,6 +335,7 @@ def compile_scenario(data: dict) -> bytes:
             _write_masks(planes[plane], masks, value)
     header = {
         "format": 1,
+        "world": 2,
         "name": data["title"],
         "origin": data["id"],
         "palette": data["palette"],

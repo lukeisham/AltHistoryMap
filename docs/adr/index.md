@@ -39,3 +39,5 @@
 | 0037 | The app is light only; it has no dark theme | exception | accepted |  |
 | 0038 | The public site publishes on every push to main without a second confirmation | exception | accepted |  |
 | 0039 | Crests are 58 x 40 cells with a 24 x 28 shield | decision | accepted |  |
+| 0040 | The controls are a tool rail with a floating settings card | decision | accepted |  |
+| 0041 | New maps use a sharper second world; older saves keep the first | decision | accepted |  |

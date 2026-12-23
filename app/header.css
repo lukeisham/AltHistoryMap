@@ -4,20 +4,64 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s-2) var(--s-3);
+  min-height: var(--header-h);
   padding: var(--s-2) var(--s-3);
-  border-bottom: 1px solid var(--line);
-  background: var(--bg-raised);
+  background: var(--chrome);
+  color: var(--chrome-ink);
 }
 
 .app-name {
-  font-family: var(--font-prose);
-  font-size: var(--t-h3);
-  font-weight: 600;
+  font-size: var(--t-body);
+  font-weight: 800;
   line-height: var(--lh-tight);
+}
+
+.file-button {
+  background: var(--sun);
+  border-color: var(--sun);
+
+  &:hover:not(:disabled) {
+    background: var(--sun);
+  }
+}
+
+/* A pop-over sits in the top layer, so it is placed from the window, just under the header. */
+.file-menu {
+  position: fixed;
+  inset: var(--header-h) auto auto var(--s-3);
+  margin: 0;
+  padding: var(--s-2);
+  border: 2px solid var(--chrome);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  box-shadow: var(--shade-card);
+  animation: menu-in var(--m-base) var(--ease-bounce);
+
+  &:popover-open {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+  }
+
+  & .btn {
+    border-color: transparent;
+    text-align: left;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
 }
 
 .mode-toggle {
   display: inline-flex;
+  padding: var(--s-1);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  color: var(--ink);
 }
 
 .mode-option {
@@ -26,25 +70,14 @@
 
   & span {
     display: block;
-    padding: var(--s-1) var(--s-3);
-    border: 1px solid var(--line-strong);
-    background: var(--bg-raised);
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
     cursor: pointer;
   }
 
-  &:first-child span {
-    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
-  }
-
-  &:last-child span {
-    margin-left: -1px;
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  }
-
   &:has(input:checked) span {
-    background: var(--acc);
-    border-color: var(--acc);
-    color: var(--acc-ink);
+    background: var(--coral);
   }
 
   &:has(input:focus-visible) span {
@@ -60,22 +93,13 @@
 .map-name {
   flex: 1 1 auto;
   min-width: 0;
-  color: var(--ink-2);
   overflow-wrap: anywhere;
 }
 
 .dirty-mark {
-  color: var(--ink);
   font-weight: 600;
 }
 
 .edit-note {
   flex-basis: 100%;
-  color: var(--ink-2);
-}
-
-.file-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
 }

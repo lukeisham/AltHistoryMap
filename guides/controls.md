@@ -30,6 +30,15 @@ app/
 
 ## Cross-module behaviour
 
+**Screen layout.** `index.html` places the controls, and `test_guide` checks each row against the page.
+
+| Control | Where it is |
+|---|---|
+| `file-menu` | A native pop-over opened by the File button in the header; choosing an entry closes it |
+| `layerbar` | Inside the header, with the layer chips and Undo and Redo |
+| `tool-list` | A rail down the left in Edit mode |
+| `tool-card` | Floats beside the rail; closes and reopens, and shows only the settings of the chosen tool |
+
 **Interface.** The names other modules import, and who imports them.
 
 | Name | Used by |

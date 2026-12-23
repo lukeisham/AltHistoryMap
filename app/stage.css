@@ -1,6 +1,6 @@
 .stage {
   grid-column: 2;
-  grid-row: 3;
+  grid-row: 2;
   position: relative;
   min-width: 0;
   min-height: 0;
@@ -37,7 +37,7 @@
 
 .zoom-buttons {
   position: absolute;
-  top: var(--stage-pad);
+  bottom: var(--stage-pad);
   right: var(--stage-pad);
   display: flex;
   flex-direction: column;
@@ -45,7 +45,11 @@
 }
 
 .zoom-button {
-  width: var(--s-5);
-  height: var(--s-5);
+  width: var(--s-6);
+  height: var(--s-6);
   padding: 0;
+  border: 2px solid var(--chrome);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shade-card);
+  font-size: var(--t-h3);
 }

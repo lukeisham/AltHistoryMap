@@ -2,10 +2,11 @@
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--s-2);
   min-width: 0;
-  padding: var(--s-1) var(--s-3);
-  border-top: 1px solid var(--line);
+  padding: var(--s-2) var(--s-3);
+  border-top: 2px solid var(--chrome);
   background: var(--bg-raised);
 }
 
@@ -28,8 +29,8 @@
   max-width: 100%;
   padding: var(--s-1) var(--s-2);
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg-raised);
+  border-radius: var(--radius);
+  background: var(--soft);
   color: var(--ink);
   font: inherit;
   cursor: pointer;
@@ -52,7 +53,7 @@
 .readout {
   flex: none;
   margin-left: auto;
-  min-width: calc(var(--s-7) * 4);
+  min-width: calc(var(--s-7) * 3);
   color: var(--ink-2);
   font-family: var(--font-mono);
   text-align: right;
